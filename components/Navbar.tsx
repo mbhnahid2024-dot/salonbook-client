@@ -1,19 +1,24 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+
 import { signOut, useSession } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
 import Logo from "./Logo";
 import Avatar from "./Avatar";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const { data: session, isPending } = useSession();
   const user = session?.user;
+
   const pathname = usePathname();
   const router = useRouter();
+
   const [menu, setMenu] = useState(false);
   const [drop, setDrop] = useState(false);
 
@@ -30,36 +35,56 @@ export default function Navbar() {
       ];
 
   const logout = async () => {
-    await signOut();
-    clearToken();
-    setDrop(false);
-    setMenu(false);
-    toast.success("Logged out successfully");
-    router.push("/");
+    try {
+      await signOut();
+      clearToken();
+      setDrop(false);
+      setMenu(false);
+      toast.success("Logged out successfully");
+      router.push("/");
+    } catch {
+      toast.error("Could not log out. Please try again.");
+    }
   };
 
   const linkCls = (href: string) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition ${pathname === href ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100"}`;
+    `rounded-lg px-3 py-2 text-sm font-medium transition ${
+      pathname === href
+        ? "bg-brand-50 text-brand-700"
+        : "text-slate-600 hover:bg-slate-100"
+    }`;
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
       <div className="container-x flex h-16 items-center justify-between">
         <Logo />
+
+        {/* Desktop navigation */}
         <nav className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className={linkCls(l.href)}>
-              {l.label}
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={linkCls(link.href)}
+            >
+              {link.label}
             </Link>
           ))}
         </nav>
 
+        {/* Desktop actions */}
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
+
           {isPending ? (
             <div className="h-9 w-24 animate-pulse rounded-lg bg-slate-100" />
           ) : user ? (
             <div className="relative">
               <button
+                type="button"
                 onClick={() => setDrop(!drop)}
+                aria-expanded={drop}
+                aria-label="Open profile menu"
                 className="flex items-center gap-2 rounded-full border border-slate-200 py-1 pl-1 pr-3 hover:bg-slate-50"
               >
                 <Avatar
@@ -67,11 +92,14 @@ export default function Navbar() {
                   name={user.name}
                   size={32}
                 />
-                <span className="max-w-120px truncate text-sm font-medium">
+
+                <span className="max-w-[120px] truncate text-sm font-medium">
                   {user.name}
                 </span>
+
                 <ChevronDown size={16} />
               </button>
+
               {drop && (
                 <div
                   className="absolute right-0 mt-2 w-52 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
@@ -80,18 +108,23 @@ export default function Navbar() {
                   <p className="truncate px-3 py-2 text-sm font-semibold text-slate-900">
                     {user.name}
                   </p>
+
                   <Link
                     href="/dashboard"
                     onClick={() => setDrop(false)}
                     className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-50"
                   >
-                    <LayoutDashboard size={16} /> Dashboard
+                    <LayoutDashboard size={16} />
+                    Dashboard
                   </Link>
+
                   <button
+                    type="button"
                     onClick={logout}
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-red-50"
                   >
-                    <LogOut size={16} /> Logout
+                    <LogOut size={16} />
+                    Logout
                   </button>
                 </div>
               )}
@@ -101,6 +134,7 @@ export default function Navbar() {
               <Link href="/signin" className="btn btn-outline">
                 Sign In
               </Link>
+
               <Link href="/signup" className="btn btn-primary">
                 Sign Up
               </Link>
@@ -108,37 +142,49 @@ export default function Navbar() {
           )}
         </div>
 
-        <button
-          className="rounded-lg p-2 md:hidden"
-          onClick={() => setMenu(!menu)}
-          aria-label="Toggle menu"
-        >
-          {menu ? <X /> : <Menu />}
-        </button>
+        {/* Mobile actions */}
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className="rounded-lg p-2"
+            onClick={() => setMenu(!menu)}
+            aria-label="Toggle menu"
+            aria-expanded={menu}
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
+      {/* Mobile navigation */}
       {menu && (
         <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
           <div className="flex flex-col gap-1">
-            {links.map((l) => (
+            {links.map((link) => (
               <Link
-                key={l.href}
-                href={l.href}
+                key={link.href}
+                href={link.href}
                 onClick={() => setMenu(false)}
-                className={linkCls(l.href)}
+                className={linkCls(link.href)}
               >
-                {l.label}
+                {link.label}
               </Link>
             ))}
+
             {user ? (
               <>
                 <p className="mt-2 border-t pt-3 text-sm font-semibold">
                   {user.name}
                 </p>
+
                 <button
+                  type="button"
                   onClick={logout}
                   className="btn btn-outline mt-1 text-red-600"
                 >
+                  <LogOut size={16} />
                   Logout
                 </button>
               </>
@@ -151,6 +197,7 @@ export default function Navbar() {
                 >
                   Sign In
                 </Link>
+
                 <Link
                   href="/signup"
                   onClick={() => setMenu(false)}

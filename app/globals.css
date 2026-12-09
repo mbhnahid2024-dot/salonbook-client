@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Enables the `dark:` variant when <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-brand-50: #fdf2f6;
   --color-brand-100: #fce7ef;
@@ -10,6 +13,49 @@
   --color-brand-900: #5a1432;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-playfair), Georgia, serif;
+}
+
+:root {
+  --surface: #ffffff; /* cards, inputs, navbar */
+  --page: #ffffff; /* page background */
+}
+
+/* Dark theme: re-maps the grey scale and pink tints used across the app */
+.dark {
+  color-scheme: dark;
+  --surface: #131c31;
+  --page: #0b1120;
+
+  --color-slate-50: #0b1120;
+  --color-slate-100: #1a2540;
+  --color-slate-200: #26324f;
+  --color-slate-300: #34436a;
+  --color-slate-400: #7b8aa6;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #a9b6cb;
+  --color-slate-700: #c3cddd;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+
+  --color-brand-50: #2a1220;
+  --color-brand-100: #3d1a2e;
+}
+
+body {
+  background-color: var(--page);
+}
+
+.dark .bg-white {
+  background-color: var(--surface);
+}
+.dark [class*="bg-white/"] {
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+.dark .text-brand-600 {
+  color: #f06fa4;
+}
+.dark .text-brand-700 {
+  color: #f7a8c8;
 }
 
 @layer base {
@@ -29,7 +75,8 @@
     @apply bg-brand-600 text-white hover:bg-brand-700;
   }
   .btn-outline {
-    @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+    @apply border border-slate-300 text-slate-700 hover:bg-slate-50;
+    background-color: var(--surface);
   }
   .btn-danger {
     @apply bg-red-600 text-white hover:bg-red-700;
@@ -38,13 +85,15 @@
     @apply px-3 py-1.5 text-xs;
   }
   .input {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
+    @apply w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
+    background-color: var(--surface);
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-slate-700;
   }
   .card {
-    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+    @apply rounded-2xl border border-slate-200 shadow-sm;
+    background-color: var(--surface);
   }
   .section-title {
     @apply font-display text-3xl font-bold text-slate-900 sm:text-4xl;
