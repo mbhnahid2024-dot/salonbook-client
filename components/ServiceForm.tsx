@@ -1,5 +1,5 @@
 "use client";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -49,7 +49,7 @@ export default function ServiceForm({ initial, submitLabel, onSubmit }: Props) {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
@@ -64,6 +64,7 @@ export default function ServiceForm({ initial, submitLabel, onSubmit }: Props) {
       status: initial?.status ?? "active",
     },
   });
+  const image = useWatch({ control, name: "image" });
 
   const submit = (v: FormData) =>
     onSubmit({ ...v, price: Number(v.price), duration: Number(v.duration) });
@@ -128,7 +129,7 @@ export default function ServiceForm({ initial, submitLabel, onSubmit }: Props) {
         <ImageUploader
           kind="service"
           label="Service Image"
-          value={watch("image")}
+          value={image}
           onChange={(url) => setValue("image", url, { shouldValidate: true })}
         />
         {errors.image && (

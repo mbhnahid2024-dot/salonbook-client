@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -23,15 +23,15 @@ export default function BookingForm({ service }: { service: Service }) {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: { date: "", timeSlot: "", message: "" },
   });
-  const date = watch("date");
-  const slot = watch("timeSlot");
+  const date = useWatch({ control, name: "date" });
+  const slot = useWatch({ control, name: "timeSlot" });
 
   const slots = useApi<{ booked: string[] }>(
     date

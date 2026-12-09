@@ -1,5 +1,5 @@
 "use client";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -31,7 +31,7 @@ export default function ProfileForm() {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
@@ -40,6 +40,7 @@ export default function ProfileForm() {
       ? { name: data.name, phone: data.phone, image: data.image }
       : undefined,
   });
+  const image = useWatch({ control, name: "image" });
 
   if (loading) return <Loader text="Loading profile..." />;
   if (error || !data)
@@ -69,7 +70,7 @@ export default function ProfileForm() {
         <ImageUploader
           kind="profile"
           label="Profile Image"
-          value={watch("image")}
+          value={image}
           onChange={(url) => setValue("image", url, { shouldDirty: true })}
           allowUrl
         />

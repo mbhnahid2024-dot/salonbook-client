@@ -43,7 +43,7 @@ export default function MyAppointments() {
         method: "POST",
         body: { appointmentId: id },
       });
-      window.location.href = url; // go to Stripe Checkout
+      window.location.assign(url); // go to Stripe Checkout // go to Stripe Checkout
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Could not start payment");
       setBusy("");
