@@ -1,5 +1,5 @@
 import ProfileForm from "@/components/ProfileForm";
 
-export default function Page() {
+export default function AdminProfilePage() {
   return <ProfileForm />;
 }
