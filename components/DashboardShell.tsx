@@ -182,7 +182,7 @@ export default function DashboardShell({
 
           <Avatar src={user?.image ?? undefined} name={user?.name} size={34} />
 
-          <span className="hidden max-w-[140px] truncate text-sm font-medium sm:block">
+          <span className="hidden max-w-140px truncate text-sm font-medium sm:block">
             {user?.name}
           </span>
 

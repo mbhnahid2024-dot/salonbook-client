@@ -93,7 +93,7 @@ export default function Navbar() {
                   size={32}
                 />
 
-                <span className="max-w-[120px] truncate text-sm font-medium">
+                <span className="max-w-120px truncate text-sm font-medium">
                   {user.name}
                 </span>
 
