@@ -7,9 +7,10 @@ export const authClient = createAuthClient({
     jwtClient(),
     inferAdditionalFields({
       user: {
-        role: { type: "string" },
-        isBlocked: { type: "boolean" },
-        phone: { type: "string" },
+        // Read-only on the client: the server controls these.
+        role: { type: "string", required: false, input: false },
+        isBlocked: { type: "boolean", required: false, input: false },
+        phone: { type: "string", required: false },
       },
     }),
   ],
