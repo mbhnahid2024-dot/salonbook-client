@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SalonBook Client
 
-## Getting Started
+Next.js (App Router, TypeScript) frontend for **SalonBook**, a salon appointment booking platform.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Home: banner, featured services, categories, how-it-works
+- Browse services: search by name, category filter, price sorting
+- Better Auth: email/password + Google, role-based redirect, persistent sessions
+- Protected service details with appointment booking and live slot availability
+- Customer dashboard: overview, appointments (cancel / Stripe Pay Now), payment history, profile
+- Admin dashboard: overview, services CRUD with image upload, appointments, users (block/unblock), transactions
+- React Hook Form + Zod validation, Sonner toasts, loaders, confirmation dialogs, fully responsive
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js, TypeScript, Tailwind CSS, Better Auth, React Hook Form, Zod, Sonner, Lucide React
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Installation
 
-## Learn More
+    npm install
+    copy .env.example .env.local
 
-To learn more about Next.js, take a look at the following resources:
+## Run locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+    npm run dev      (http://localhost:3000, the server must run on SERVER_URL)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment variables (names only)
 
-## Deploy on Vercel
+SERVER_URL
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Links
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Live Site: <url>
+- Client Repo: <link>
+- Server Repo: <link>
