@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { signIn, useSession } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
 import Field from "@/components/Field";
+import PasswordInput from "@/components/PasswordInput";
 
 const schema = z.object({
   email: z.string().email("Enter a valid email"),
@@ -67,10 +68,9 @@ function SignInForm() {
           />
         </Field>
         <Field label="Password" error={errors.password?.message}>
-          <input
-            type="password"
-            className="input"
+          <PasswordInput
             placeholder="••••••"
+            autoComplete="current-password"
             {...register("password")}
           />
         </Field>
