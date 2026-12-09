@@ -31,6 +31,6 @@ SERVER_URL
 
 ## Links
 
-- Live Site: <url>
-- Client Repo: <link>
-- Server Repo: <link>
+- Live Site: <https://salonbook-client-xi.vercel.app/>
+- Client Repo: <https://github.com/mbhnahid2024-dot/salonbook-client.git>
+- Server Repo: <https://github.com/mbhnahid2024-dot/salonbook-server.git>
